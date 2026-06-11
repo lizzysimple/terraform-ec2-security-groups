@@ -2,9 +2,24 @@ provider "aws" {
     region = "us-east-1"
 
 }
-resource "aws_instance" "first" {
-    ami = "ami-091138d0f0d41ff90"
-    instance_type = "t3.micro"
-    tags = {Name: "terraform-lab"}
+
+resource "aws_instance" "frontend" {
+    ami = var.ubuntu_ami_id
+    instance_type = var.instance_type
+    tags = {Name: "frontend"}
+  
+}
+
+resource "aws_instance" "backend" {
+    ami = var.ubuntu_ami_id
+    instance_type = var.instance_type
+    tags = {Name: "backend"}
+  
+}
+
+resource "aws_instance" "database" {
+    ami = var.aws_ami_id
+    instance_type = var.instance_type
+    tags = {Name: "database"}
   
 }
